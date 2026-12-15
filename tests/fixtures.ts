@@ -1,11 +1,12 @@
 import { test as base, expect } from '@playwright/test';
+import { TextBoxPage } from '../pages/text-box.page';
 import { WebTablesPage } from '../pages/web-tables.page';
 
 // O DemoQA carrega anúncios que cobrem botões e deixam os testes lentos.
 // Bloquear esses hosts deixa a página previsível, sem mudar o que é testado.
 const AD_HOSTS = /googlesyndication|doubleclick|googletagservices|adservice|adplus|ezoic/;
 
-type Pages = { webTablesPage: WebTablesPage };
+type Pages = { webTablesPage: WebTablesPage; textBoxPage: TextBoxPage };
 
 export const test = base.extend<Pages>({
   page: async ({ page }, use) => {
@@ -14,6 +15,9 @@ export const test = base.extend<Pages>({
   },
   webTablesPage: async ({ page }, use) => {
     await use(new WebTablesPage(page));
+  },
+  textBoxPage: async ({ page }, use) => {
+    await use(new TextBoxPage(page));
   },
 });
 

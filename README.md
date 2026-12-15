@@ -9,7 +9,7 @@ A ideia não é deixar a IA escrever a suíte sozinha. É usar a IA para explora
 | # | Etapa | Situação | Artigo |
 | --- | --- | --- | --- |
 | 1 | Configurar o Playwright MCP e explorar a aplicação | Pronta | [Playwright MCP](https://playqalab.com.br/artigos/playwright-mcp-claude) |
-| 2 | Escrever as regras do framework para a IA (`CLAUDE.md`) | Primeira versão | Em breve |
+| 2 | Gerar testes com IA seguindo as regras do framework (`CLAUDE.md`) | Pronta | [Gerar testes com IA](https://playqalab.com.br/artigos/gerar-testes-playwright-com-ia) |
 | 3 | Planejar, gerar e consertar testes com os Test Agents | Em breve | Em breve |
 | 4 | Criar uma skill que revisa os testes gerados | Em breve | Em breve |
 | 5 | Rodar no CI e comparar o que a IA acertou e errou | Em breve | Em breve |
@@ -28,6 +28,8 @@ npm test
 
 O arquivo `.mcp.json` já configura o [Playwright MCP](https://github.com/microsoft/playwright-mcp). Ao abrir o projeto no Claude Code, aprove o servidor `playwright` e use o prompt da etapa 1 em [`prompts/01-explorar-web-tables.md`](prompts/01-explorar-web-tables.md).
 
+Na etapa 2, o prompt de [`prompts/02-gerar-com-regras.md`](prompts/02-gerar-com-regras.md) gera a tela Text Box seguindo as regras.
+
 O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositório: locators por papel, nada de espera fixa, Page Object sem asserções e dados únicos por teste.
 
 ## Estrutura
@@ -35,9 +37,11 @@ O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositóri
 ```text
 .mcp.json                     servidor Playwright MCP
 CLAUDE.md                     regras do projeto para a IA
+pages/text-box.page.ts        Page Object da tela Text Box
 pages/web-tables.page.ts      Page Object da tela Web Tables
 prompts/                      prompts de cada etapa
 tests/fixtures.ts             test com bloqueio de anúncios e Page Objects
+tests/text-box.spec.ts        testes da tela Text Box
 tests/web-tables.spec.ts      testes da tela Web Tables
 ```
 
