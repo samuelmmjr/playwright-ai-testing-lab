@@ -18,11 +18,13 @@ export class WebTablesPage {
   readonly addButton: Locator;
   readonly searchBox: Locator;
   readonly submitButton: Locator;
+  readonly registrationDialog: Locator;
 
   constructor(private readonly page: Page) {
     this.addButton = page.getByRole('button', { name: 'Add' });
     this.searchBox = page.getByPlaceholder('Type to search');
     this.submitButton = page.getByRole('button', { name: 'Submit' });
+    this.registrationDialog = page.getByRole('dialog');
   }
 
   async visit() {
@@ -38,15 +40,20 @@ export class WebTablesPage {
     await this.page.getByPlaceholder('Salary').fill(String(record.salary));
     await this.page.getByPlaceholder('Department').fill(record.department);
     await this.submitButton.click();
+    // O modal some com animação e, enquanto isso, ainda cobre a tabela.
+    await this.registrationDialog.waitFor({ state: 'hidden' });
   }
 
   async search(term: string) {
     await this.searchBox.fill(term);
   }
 
-  /** Exclui o registro que aparece sozinho depois de uma busca. */
-  async deleteOnlyResult() {
-    await this.page.getByTitle('Delete').click();
+  row(text: string): Locator {
+    return this.page.getByRole('row').filter({ hasText: text });
+  }
+
+  async deleteRecord(email: string) {
+    await this.row(email).getByTitle('Delete').click();
   }
 
   cell(text: string): Locator {

@@ -28,7 +28,7 @@ test.describe('Web Tables', () => {
     await webTablesPage.addRecord(record);
 
     await webTablesPage.search(record.email);
-    await webTablesPage.deleteOnlyResult();
+    await webTablesPage.deleteRecord(record.email);
 
     await expect(webTablesPage.cell(record.email)).toBeHidden();
   });
