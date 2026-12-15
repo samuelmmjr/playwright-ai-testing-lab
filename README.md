@@ -1,0 +1,48 @@
+# Playwright AI Testing Lab
+
+Quarto projeto do [PlayQALab](https://playqalab.com.br/qa-com-ia). Aqui você monta, passo a passo, um fluxo de testes com IA sobre o [DemoQA](https://demoqa.com), a mesma aplicação do [Playwright Automation Lab](https://github.com/samuelmmjr/playwright-automation-lab).
+
+A ideia não é deixar a IA escrever a suíte sozinha. É usar a IA para explorar, planejar, gerar e consertar testes, mantendo as regras de um framework profissional.
+
+## Etapas
+
+| # | Etapa | Situação | Artigo |
+| --- | --- | --- | --- |
+| 1 | Configurar o Playwright MCP e explorar a aplicação | Pronta | [Playwright MCP](https://playqalab.com.br/artigos/playwright-mcp-claude) |
+| 2 | Escrever as regras do framework para a IA (`CLAUDE.md`) | Primeira versão | Em breve |
+| 3 | Planejar, gerar e consertar testes com os Test Agents | Em breve | Em breve |
+| 4 | Criar uma skill que revisa os testes gerados | Em breve | Em breve |
+| 5 | Rodar no CI e comparar o que a IA acertou e errou | Em breve | Em breve |
+
+## Como rodar
+
+Requisitos: Node.js 20 ou mais recente.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+## Usando com o Claude Code
+
+O arquivo `.mcp.json` já configura o [Playwright MCP](https://github.com/microsoft/playwright-mcp). Ao abrir o projeto no Claude Code, aprove o servidor `playwright` e use o prompt da etapa 1 em [`prompts/01-explorar-web-tables.md`](prompts/01-explorar-web-tables.md).
+
+O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositório: locators por papel, nada de espera fixa, Page Object sem asserções e dados únicos por teste.
+
+## Estrutura
+
+```text
+.mcp.json                     servidor Playwright MCP
+CLAUDE.md                     regras do projeto para a IA
+pages/web-tables.page.ts      Page Object da tela Web Tables
+prompts/                      prompts de cada etapa
+tests/fixtures.ts             test com bloqueio de anúncios e Page Objects
+tests/web-tables.spec.ts      testes da tela Web Tables
+```
+
+## Outros projetos do Lab
+
+- [Playwright Starter Lab](https://github.com/samuelmmjr/playwright-starter-lab): fundamentos
+- [Playwright Automation Lab](https://github.com/samuelmmjr/playwright-automation-lab): estrutura, API, fixtures e CI
+- [Professional Playwright Framework](https://github.com/samuelmmjr/professional-playwright-framework): arquitetura e engenharia
