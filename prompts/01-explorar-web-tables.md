@@ -16,6 +16,6 @@ Não escreva testes ainda.
 
 1. Compare os locators sugeridos com as regras do `CLAUDE.md`.
 2. Leve os aprovados para `pages/web-tables.page.ts`.
-3. Anote os elementos sem nome acessível. Na Web Tables, os campos do formulário não têm rótulo associado, por isso o Page Object usa `getByPlaceholder`.
+3. Anote os elementos sem nome acessível. Campo sem rótulo associado é localizado por `getByPlaceholder`, como faz o Page Object.
 
 O artigo que explica esta etapa: https://playqalab.com.br/artigos/playwright-mcp-claude
