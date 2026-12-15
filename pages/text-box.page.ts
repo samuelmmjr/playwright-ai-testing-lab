@@ -8,8 +8,8 @@ export type TextBoxData = {
 };
 
 /**
- * Tela Text Box do DemoQA. Gerada com o prompt da etapa 2
- * (prompts/02-gerar-com-regras.md), seguindo o CLAUDE.md.
+ * Tela Text Box do DemoQA. Exemplo da etapa 2 (prompts/02-gerar-com-regras.md):
+ * código escrito por IA seguindo o CLAUDE.md e revisado antes do merge.
  *
  * Achado de acessibilidade: os rótulos da tela não estão associados aos campos,
  * então getByLabel não funciona. Três campos têm placeholder; o "Permanent Address"
