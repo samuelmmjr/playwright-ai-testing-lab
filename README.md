@@ -32,6 +32,8 @@ Na etapa 2, o prompt de [`prompts/02-gerar-com-regras.md`](prompts/02-gerar-com-
 
 O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositório: locators por papel, nada de espera fixa, Page Object sem asserções e dados únicos por teste.
 
+> **Quer usar essas regras no seu projeto?** O CLAUDE.md deste repositório é amarrado ao DemoQA. A versão completa é genérica, comentada regra a regra e tem variações para TypeScript, JavaScript e testes de API, com guia de adaptação e checklist de revisão. É gratuita: [receba no seu e-mail](https://playqalab.com.br/qa-com-ia#isca).
+
 ## Estrutura
 
 ```text
