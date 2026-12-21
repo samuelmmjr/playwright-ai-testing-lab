@@ -10,7 +10,7 @@ A ideia não é deixar a IA escrever a suíte sozinha. É usar a IA para explora
 | --- | --- | --- | --- |
 | 1 | Configurar o Playwright MCP e explorar a aplicação | Pronta | [Playwright MCP](https://playqalab.com.br/artigos/playwright-mcp-claude) |
 | 2 | Gerar testes com IA seguindo as regras do framework (`CLAUDE.md`) | Pronta | [Gerar testes com IA](https://playqalab.com.br/artigos/gerar-testes-playwright-com-ia) |
-| 3 | Planejar, gerar e consertar testes com os Test Agents | Em breve | Em breve |
+| 3 | Planejar, gerar e consertar testes com os Test Agents | Pronta | [Playwright Test Agents](https://playqalab.com.br/artigos/playwright-test-agents) |
 | 4 | Criar uma skill que revisa os testes gerados | Em breve | Em breve |
 | 5 | Rodar no CI e comparar o que a IA acertou e errou | Em breve | Em breve |
 
@@ -30,6 +30,8 @@ O arquivo `.mcp.json` já configura o [Playwright MCP](https://github.com/micros
 
 Na etapa 2, o prompt de [`prompts/02-gerar-com-regras.md`](prompts/02-gerar-com-regras.md) gera a tela Text Box seguindo as regras.
 
+Na etapa 3, os Test Agents do Playwright ficam em `.claude/agents/`. O passo a passo está em [`prompts/03-test-agents.md`](prompts/03-test-agents.md).
+
 O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositório: locators por papel, nada de espera fixa, Page Object sem asserções e dados únicos por teste.
 
 > **Quer usar essas regras no seu projeto?** O CLAUDE.md deste repositório é amarrado ao DemoQA. A versão completa é genérica, comentada regra a regra e tem variações para TypeScript, JavaScript e testes de API, com guia de adaptação e checklist de revisão. É gratuita: [receba no seu e-mail](https://playqalab.com.br/qa-com-ia#isca).
@@ -37,12 +39,17 @@ O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositóri
 ## Estrutura
 
 ```text
-.mcp.json                     servidor Playwright MCP
+.claude/agents/               Test Agents: planner, generator e healer
+.mcp.json                     servidores Playwright MCP e playwright-test
 CLAUDE.md                     regras do projeto para a IA
+pages/buttons.page.ts         Page Object da tela Buttons
 pages/text-box.page.ts        Page Object da tela Text Box
 pages/web-tables.page.ts      Page Object da tela Web Tables
 prompts/                      prompts de cada etapa
+specs/buttons.md              plano de testes no formato do planner
+tests/buttons.spec.ts         testes da tela Buttons
 tests/fixtures.ts             test com bloqueio de anúncios e Page Objects
+tests/seed.spec.ts            seed dos Test Agents
 tests/text-box.spec.ts        testes da tela Text Box
 tests/web-tables.spec.ts      testes da tela Web Tables
 ```

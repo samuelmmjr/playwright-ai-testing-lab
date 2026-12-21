@@ -32,6 +32,13 @@ Antes de criar ou alterar um teste, siga as regras abaixo. Se uma regra impedir 
 - Títulos de teste em português, começando com "deve".
 - Arquivos em kebab-case: `web-tables.page.ts`, `web-tables.spec.ts`.
 
+## Test Agents (planner, generator, healer)
+
+- Planos ficam em `specs/`, em Markdown. Um plano só vira teste depois de revisado.
+- O generator escreve com `page` direto. Antes do merge, mova os locators para o Page Object da tela e mantenha as asserções no teste.
+- O healer pode marcar um teste com `test.fixme()` quando acha que a aplicação está quebrada. Isso nunca entra no merge sem alguém confirmar o bug.
+- Depois de atualizar o Playwright, rode `npx playwright init-agents --loop=claude` de novo e confira se o `.mcp.json` manteve os dois servidores.
+
 ## Antes de entregar
 
 - Rode `npm run typecheck` e `npm test`.
