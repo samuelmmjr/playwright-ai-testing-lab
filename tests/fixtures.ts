@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import { ButtonsPage } from '../pages/buttons.page';
 import { TextBoxPage } from '../pages/text-box.page';
 import { WebTablesPage } from '../pages/web-tables.page';
 
@@ -6,7 +7,11 @@ import { WebTablesPage } from '../pages/web-tables.page';
 // Bloquear esses hosts deixa a página previsível, sem mudar o que é testado.
 const AD_HOSTS = /googlesyndication|doubleclick|googletagservices|adservice|adplus|ezoic/;
 
-type Pages = { webTablesPage: WebTablesPage; textBoxPage: TextBoxPage };
+type Pages = {
+  webTablesPage: WebTablesPage;
+  textBoxPage: TextBoxPage;
+  buttonsPage: ButtonsPage;
+};
 
 export const test = base.extend<Pages>({
   page: async ({ page }, use) => {
@@ -18,6 +23,9 @@ export const test = base.extend<Pages>({
   },
   textBoxPage: async ({ page }, use) => {
     await use(new TextBoxPage(page));
+  },
+  buttonsPage: async ({ page }, use) => {
+    await use(new ButtonsPage(page));
   },
 });
 
