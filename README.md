@@ -40,10 +40,15 @@ O [`CLAUDE.md`](CLAUDE.md) traz as regras que a IA deve seguir neste repositóri
 
 > **Quer usar essas regras no seu projeto?** O CLAUDE.md deste repositório é amarrado ao DemoQA. A versão completa é genérica, comentada regra a regra e tem variações para TypeScript, JavaScript e testes de API, com guia de adaptação e checklist de revisão. É gratuita: [receba no seu e-mail](https://playqalab.com.br/qa-com-ia#isca).
 
+## Extra: Playwright CLI
+
+Fora das 5 etapas, o repositório também tem a skill do [Playwright CLI](https://github.com/microsoft/playwright-cli) em `.claude/skills/playwright-cli/`. Ela faz a exploração da etapa 1 pelo terminal, sem servidor MCP. O passo a passo e a comparação estão em [`prompts/extra-playwright-cli.md`](prompts/extra-playwright-cli.md) e no artigo [Playwright CLI ou MCP](https://playqalab.com.br/artigos/playwright-cli-ou-mcp).
+
 ## Estrutura
 
 ```text
 .claude/agents/               Test Agents: planner, generator e healer
+.claude/skills/playwright-cli skill do Playwright CLI (extra)
 .claude/skills/revisar-testes skill que revisa testes contra o CLAUDE.md
 .mcp.json                     servidores Playwright MCP e playwright-test
 CLAUDE.md                     regras do projeto para a IA
