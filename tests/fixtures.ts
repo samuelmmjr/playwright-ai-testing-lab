@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { ButtonsPage } from '../pages/buttons.page';
+import { RadioButtonPage } from '../pages/radio-button.page';
 import { TextBoxPage } from '../pages/text-box.page';
 import { WebTablesPage } from '../pages/web-tables.page';
 
@@ -11,6 +12,7 @@ type Pages = {
   webTablesPage: WebTablesPage;
   textBoxPage: TextBoxPage;
   buttonsPage: ButtonsPage;
+  radioButtonPage: RadioButtonPage;
 };
 
 export const test = base.extend<Pages>({
@@ -26,6 +28,9 @@ export const test = base.extend<Pages>({
   },
   buttonsPage: async ({ page }, use) => {
     await use(new ButtonsPage(page));
+  },
+  radioButtonPage: async ({ page }, use) => {
+    await use(new RadioButtonPage(page));
   },
 });
 
