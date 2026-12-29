@@ -1,7 +1,13 @@
 ---
 name: revisar-testes
 description: Revisa testes Playwright e Page Objects deste repositório contra as regras do CLAUDE.md e devolve um relatório de achados. Use antes de abrir um PR com testes novos ou gerados por IA, ou quando pedirem para revisar testes.
-allowed-tools: Read, Grep, Glob, Bash(git diff:*), Bash(git status:*), Bash(npm run typecheck)
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash(git diff *)
+  - Bash(git status *)
+  - Bash(npm run typecheck)
 ---
 
 # Revisar testes
